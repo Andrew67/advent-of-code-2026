@@ -1,0 +1,29 @@
+{
+  "name": "aoc-2026",
+  "version": "1.0.0",
+  "description": "My Advent of Code 2026 solutions",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "AGPL",
+  "type": "module",
+  "devDependencies": {
+    "prettier": "3.10.1"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^26.14.0",
+      "onFail": "download"
+    },
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.25.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.25.1"
+}
