@@ -2,9 +2,7 @@
 import fs from "node:fs/promises";
 
 function partOneSolution(arr) {
-  return (
-    arr[arr.length - 1][0] * arr[arr.length - 2][0] * arr[arr.length - 3][0]
-  );
+  return arr.at(-1)[0] * arr.at(-2)[0] * arr.at(-3)[0];
 }
 
 function partTwoSolution(arr) {
