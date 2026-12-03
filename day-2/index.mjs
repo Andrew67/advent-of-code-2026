@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import fs from "node:fs/promises";
 
-// FUNCTION
 const PATH = "roygbv";
 const INITIAL_WAYPOINT = "r";
 
