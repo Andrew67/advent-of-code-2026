@@ -1,5 +1,5 @@
 {
-  "name": "aoc-2026",
+  "name": "advent-of-code-2026",
   "version": "1.0.0",
   "description": "My Advent of Code 2026 solutions",
   "main": "index.js",
@@ -11,13 +11,14 @@
   "license": "AGPL",
   "type": "module",
   "devDependencies": {
+    "@types/node": "26.6.11",
     "prettier": "3.10.1",
     "typescript": "7.0.2"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "^26.14.0",
+      "version": "26.14.0",
       "onFail": "download"
     },
     "packageManager": {
