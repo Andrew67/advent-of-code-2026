@@ -112,6 +112,13 @@ try {
     .filter((value) => value !== "");
 
   console.log("Part one solution:", totalRequiredInstructions(barcodes));
+
+  // Part two re-uses the logic but creates one big barcode
+  const combinedBarcode = barcodes.join("");
+  console.log(
+    "Part two solution:",
+    totalRequiredInstructions([combinedBarcode]),
+  );
 } catch (err) {
   console.error(err);
 }
