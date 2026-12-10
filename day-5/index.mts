@@ -117,15 +117,6 @@ const sumResults = (results: Map<string, unknown>): number =>
   results.keys().reduce((total, result) => total + Number(result), 0);
 
 /**
- * Returns the combination of buttons for the given indexes,
- * e.g. `[2, 3, 4]` returns `[availableButtons[2], availableButtons[3], availableButtons[4]]`
- *
- * Assumes the indexes are within the length bounds of the array.
- */
-const getButtonCombination = (availableButtons: string[], indexes: number[]) =>
-  indexes.map((idx) => availableButtons[idx]!);
-
-/**
  * Given a list of available instructions, returns every possible
  * combination of instructions, with the key being the numeric string of the
  * value the combination represents.
@@ -143,55 +134,25 @@ const getInfiniteCombinationResults = (
   const results = new Map<string, string[]>();
   results.set("0", []);
 
-  const currentCombo: number[] = [];
-  const state = ["0"];
+  let wereEntriesInsertedThisLoop = false;
   do {
-    if (currentCombo.length > 0 && results.has(state.at(-1)!)) {
-      currentCombo.pop();
-      state.pop();
-    }
-
-    for (let i = 0; i < availableInstructions.length;) {
-      if (
-        currentCombo.length === 0 &&
-        !canBeFirstInstruction(availableInstructions[i]!)
-      ) {
-        i++;
-        continue;
-      }
-
-      currentCombo.push(i);
-      const newState = reduce(state.at(-1)!, availableInstructions[i]!);
-      state.push(newState);
-
-      if (newState.length > 4 || results.has(newState)) {
-        // console.log(
-        //   newState,
-        //   "pop!",
-        //   currentCombo.length,
-        //   getButtonCombination(availableInstructions, currentCombo),
-        // );
-        currentCombo.pop();
-        state.pop();
-        i++;
-        continue;
-      }
-      results.set(
-        newState,
-        getButtonCombination(availableInstructions, currentCombo),
-      );
-      console.log(
-        newState,
-        getButtonCombination(availableInstructions, currentCombo),
-      );
-    }
-  } while (currentCombo.length > 0);
+    wereEntriesInsertedThisLoop = false;
+    results.entries().forEach((existingResult) => {
+      availableInstructions.forEach((instruction) => {
+        const newResult = reduce(existingResult[0], instruction);
+        if (!results.has(newResult) && newResult.length <= 4) {
+          wereEntriesInsertedThisLoop = true;
+          results.set(newResult, [...existingResult[1], instruction]);
+        }
+      });
+    });
+  } while (wereEntriesInsertedThisLoop);
 
   return results;
 };
 
 try {
-  const data = await fs.readFile("input2", { encoding: "utf8" });
+  const data = await fs.readFile("input", { encoding: "utf8" });
   const availableButtons = data
     .split(" ")
     // Filter out whitespace at the end of the file
