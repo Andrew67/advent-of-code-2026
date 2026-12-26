@@ -13,6 +13,11 @@ type InstructionManual = Map<string, string[]>;
 type SymmetricalManual = Map<string, string[]> & { __brand: "symmetrical" };
 
 /**
+ * A map of elements to their `[x,y]` location.
+ */
+type CartesianManual = Map<string, [string, string]>;
+
+/**
  * Walks the instruction manual, writing explicit symmetrical links to the values.
  * The new manual is structurally equivalent as the links were implicit.
  */
@@ -114,6 +119,15 @@ const getCenterFromDeepGrid = (grid: SymmetricalManual): string => {
     grid = peelOuterLayer(grid);
   }
   return getCenterEntry(grid);
+};
+
+/**
+ * Walks the given grid, picking one of the four corners as (0,0), then returning
+ * a Map of grid element -> `(x,y)` coordinates
+ */
+const getCartesianGrid = (grid: SymmetricalManual): CartesianManual => {
+  const cartesianManual: CartesianManual = new Map();
+  return cartesianManual;
 };
 
 try {
